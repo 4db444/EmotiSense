@@ -1,2 +1,4 @@
 .*/
 data/raw/dair-ai.csv
+__pycache__/
+*.pyc
