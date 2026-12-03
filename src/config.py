@@ -5,9 +5,20 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # data paths
 RAW_DATA_FILE = "dair-ai.csv"
 RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DATA_PATH = PROJECT_ROOT / "data" / "processed"
 FIGURES_PATH = PROJECT_ROOT / "figures"
+MODELS_PATH = PROJECT_ROOT / "models"
 
 RANDOM_SEED = 42
+
+TEST_SIZE = 0.2
+VALIDATION_SIZE = 0.2
+VOCAB_SIZE = 20000  # the 20k most frequent train words cover 98.85% of tokens
+MAX_LENGTH = 41  # 95th percentile of message lengths from the EDA
+OOV_TOKEN = "<OOV>"
+PADDING = "post"
+TRUNCATING = "post"
+VOCAB_COVERAGE_SIZES = (5000, 10000, 20000, 30000)
 
 EMOTION_LABELS = {
     0 : "sadness",

@@ -17,5 +17,13 @@ from .explore import (
     word_counts,
     word_frequencies_by_emotion,
 )
-from .load_data import load_data
-from .preprocess import add_n_words, clean_dataframe, remove_contradictory_texts
+from .load_data import load_data, load_preprocessing_params, load_tokenizer
+from .preprocess import (
+    add_n_words,
+    clean_dataframe,
+    normalise_text,
+    normalise_texts,
+    remove_contradictory_texts,
+)
+from .save_data import save_array, save_data, save_preprocessing_params, save_tokenizer
+from .split import split_data, summarise_splits
