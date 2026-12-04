@@ -6,3 +6,6 @@ models/*
 !models/.gitkeep
 __pycache__/
 *.pyc
+!models/skipgram_lstm.keras
+!models/tokenizer.json
+!models/preprocessing_params.json
