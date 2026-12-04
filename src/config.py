@@ -47,3 +47,9 @@ BATCH_SIZE = 256
 EPOCHS = 10
 EARLY_STOPPING_PATIENCE = 2
 REPORTS_PATH = PROJECT_ROOT / "reports"
+
+# Word2Vec (CBOW and Skip-Gram use the same settings, only sg changes)
+W2V_WINDOW = 5
+W2V_MIN_COUNT = 2
+W2V_EPOCHS = 10
+W2V_WORKERS = 1  # 1 worker = same result every run (more workers are faster but not reproducible)
