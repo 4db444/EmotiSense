@@ -17,12 +17,17 @@ from ..config import (
 RECURRENT_LAYERS = {"rnn" : SimpleRNN, "lstm" : LSTM}
 
 
-def build_model (kind : str, embedding_matrix : ndarray | None = None) -> Sequential:
+def build_model (
+    kind : str,
+    embedding_matrix : ndarray | None = None,
+    name : str | None = None,
+) -> Sequential:
     """Embedding -> SimpleRNN or LSTM -> Dropout -> Dense(6, softmax).
 
     kind : "rnn" or "lstm". Only this layer changes, everything else is identical.
     embedding_matrix : optional (VOCAB_SIZE, EMBEDDING_DIM) matrix, e.g. from Word2Vec.
         If None, the embedding starts with random values (Keras Embedding, random init).
+    name : model name, used for the saved files. Default: embedding_<kind>.
     """
     if kind not in RECURRENT_LAYERS:
         raise ValueError(f"kind must be one of {list(RECURRENT_LAYERS)}, got {kind!r}")
@@ -42,7 +47,7 @@ def build_model (kind : str, embedding_matrix : ndarray | None = None) -> Sequen
             Dropout(DROPOUT),
             Dense(len(EMOTION_LABELS), activation="softmax"),
         ],
-        name=f"embedding_{kind}",
+        name=name or f"embedding_{kind}",
     )
     model.compile(
         optimizer=Adam(learning_rate=LEARNING_RATE),
