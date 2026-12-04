@@ -37,3 +37,13 @@ DISPLAY_STOPWORDS = {
 }
 
 NEGATION_WORDS = ("not", "no", "never", "dont", "cant", "wont", "didnt", "isnt", "nothing")
+
+# models (same values for every model so the comparison is fair)
+EMBEDDING_DIM = 64
+RNN_UNITS = 64
+DROPOUT = 0.3
+LEARNING_RATE = 1e-3
+BATCH_SIZE = 256
+EPOCHS = 10
+EARLY_STOPPING_PATIENCE = 2
+REPORTS_PATH = PROJECT_ROOT / "reports"
